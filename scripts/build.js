@@ -33,6 +33,7 @@ function main() {
     // 2. 生成脚本
     console.log('[2/4] 生成汉化脚本...');
     const dictMin = JSON.stringify(dict);
+    const extraCss = (dict._css || '').trim();
 
     const bundle = `/**
  * LM Studio 简体中文汉化包 v3（事件驱动，无常驻轮询）
@@ -245,6 +246,15 @@ window.__zhCN = {
         process.exit(1);
     }
     html = html.replace('</body>', `<script>\n${bundle}\n</script></body>`);
+
+    // 注入样式修复（目前只有"说明文档标签页不能滚动"这一条）
+    if (extraCss) {
+        const styleBlock = `<style id="__zhcn_fix">\n${extraCss}\n</style>`;
+        // 先清掉旧样式，保证可重复注入
+        html = html.replace(/<style id="__zhcn_fix">[\s\S]*?<\/style>/g, '');
+        html = html.replace('</head>', `${styleBlock}</head>`);
+        console.log('  ✓ 样式修复已注入: ' + extraCss.length + ' 字符');
+    }
 
     fs.writeFileSync(OUT_FILE, html, 'utf8');
 

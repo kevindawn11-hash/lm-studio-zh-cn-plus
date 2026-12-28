@@ -788,5 +788,6 @@
       "pattern": "^Thought for (\\d+)m (\\d+)s$",
       "replace": "思考用时 $1 分 $2 秒"
     }
-  ]
+  ],
+  "_css": "/* 说明文档标签页滚动修复：LM Studio 的 PluginReadmeTabContent 少了 ScrollArea */\ndiv.flex.w-full.flex-grow.flex-col.text-\\[14px\\]{\n  overflow-y:auto !important;\n  overflow-x:hidden !important;\n  min-height:0 !important;\n  flex:1 1 auto !important;\n}\ndiv.flex.w-full.flex-grow.flex-col.bg-chatbody.p-3.text-sm{\n  min-height:0 !important;\n  overflow:hidden !important;\n}"
 }
