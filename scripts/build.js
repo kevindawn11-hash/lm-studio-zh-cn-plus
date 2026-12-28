@@ -205,7 +205,15 @@ window.__zhCN = {
   getCount: function(){ return rc; },
   getDict: function(){ return DICT; },
   rescan: function(){ fullScan(); return rc; },
-  off: function(){ stopped = true; if(fullTimer){ clearTimeout(fullTimer); fullTimer = null; } }
+  off: function(){ stopped = true; if(fullTimer){ clearTimeout(fullTimer); fullTimer = null; } },
+  // 给原生右键菜单用：LM Studio 0.4.x 的右键菜单是 Windows 原生菜单，
+  // 不经过网页 DOM，DOM 翻译脚本碰不到，只能在菜单模板发出去之前翻
+  menuLabel: function(s){
+    if(typeof s !== 'string' || !s) return null;
+    if(!HAS_ASCII.test(s)) return null;
+    const t = tr(s);
+    return (t !== null && t !== s) ? t : null;
+  }
 };
 })();`;
 
